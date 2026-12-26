@@ -19,11 +19,14 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
-    <a class="brand" href="#">aymane jaloul</a>
+    <a class="brand" href="#" aria-label="Accueil">aymane jaloul</a>
     <nav aria-label="Navigation principale">
-      <a href="#experience">Expérience</a>
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#mobilite">International</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#activites">Sport et activités</a>
+      <a href="#carriere">Carrière</a>
+      <a href="#ppp">Projet PPP</a>
       <a href="#contact">Contact</a>
       <a class="nav-cv" href="CV_Aymane_Jaloul.pdf" download>CV (PDF)</a>
     </nav>
@@ -36,7 +39,7 @@
         <img class="portrait" src="aymane.jpg" alt="Photo d'Aymane Jaloul" width="132" height="132">
         <h1>Aymane<br>Jaloul</h1>
         <p class="lede">Élève ingénieur à l'ENSEEIHT, parcours Architecture, Systèmes et Réseaux. Je m'intéresse à la sécurité des réseaux et des objets connectés&nbsp;: voir ce qui passe sur le fil, et savoir quand ce n'est pas normal.</p>
-        <p class="status"><span class="dot" aria-hidden="true"></span><span>Je cherche un stage de 3&nbsp;mois en réseaux ou en cybersécurité pour l'été 2027, à Toulouse ou ailleurs.</span></p>
+        <p class="status"><span class="dot" aria-hidden="true"></span><span>Je cherche un stage de 3&nbsp;mois en réseaux ou en cybersécurité pour l'été 2027, puis une alternance en 2027–2028.</span></p>
         <div class="actions">
           <a class="btn primary" href="#contact">Me contacter</a>
           <a class="btn" href="CV_Aymane_Jaloul.pdf" download>Télécharger mon CV</a>
@@ -48,10 +51,10 @@
           <span>suricata-ids : /var/log/suricata/fast.log</span>
         </div>
         <ol class="log" id="log">
-          <li><span class="t">08/14-10:42:07</span> <span class="sid">[1:1000001:1]</span> <span class="msg">TEST ALERTE - Ping detecte</span> <span class="flow">{ICMP} 192.168.100.20 → 192.168.100.10</span></li>
-          <li><span class="t">08/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:22</span></li>
-          <li><span class="t">08/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:443</span></li>
-          <li><span class="t">08/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:53</span></li>
+          <li><span class="t">07/14-10:42:07</span> <span class="sid">[1:1000001:1]</span> <span class="msg">TEST ALERTE - Ping detecte</span> <span class="flow">{ICMP} 192.168.100.20 → 192.168.100.10</span></li>
+          <li><span class="t">07/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:22</span></li>
+          <li><span class="t">07/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:443</span></li>
+          <li><span class="t">07/14-10:43:31</span> <span class="sid">[1:1000002:1]</span> <span class="msg">TEST ALERTE - Scan TCP detecte</span> <span class="flow">{TCP} 192.168.100.20:41522 → 192.168.100.10:53</span></li>
         </ol>
         <div class="console-bar sub"><span>wireshark : tcp.flags.syn==1 and tcp.flags.ack==0</span></div>
         <ol class="log pkts">
@@ -62,29 +65,29 @@
       </figure>
     </section>
 
-    <!-- ============ EXPÉRIENCE ============ -->
-    <section id="experience" class="block">
-      <h2>Expérience</h2>
-      <article class="xp">
-        <div class="xp-when">Juin–juillet 2026<br><span>6 semaines</span></div>
-        <div class="xp-body">
-          <h3>Stagiaire en cybersécurité, sécurité réseau</h3>
-          <p class="where">SRM Souss-Massa, Agadir (Maroc)</p>
-          <p>Mise en place d'une chaîne de détection d'intrusion dans un laboratoire virtualisé, puis validation de chaque alerte au niveau paquet.</p>
-          <ul>
-            <li>Déploiement de <strong>Suricata</strong> en mode IDS sur Ubuntu Server, avec plus de 52&nbsp;000 règles Emerging Threats chargées via suricata-update et journalisation en fast.log et eve.json.</li>
-            <li>Écriture de règles de détection personnalisées (ICMP, TCP SYN) pour obtenir des alertes fiables sur des pings et des scans Nmap.</li>
-            <li>Capture et analyse du trafic avec <strong>tshark et Wireshark</strong>, filtres d'affichage pour isoler les paquets de scan.</li>
-            <li>Corrélation de bout en bout&nbsp;: chaque alerte Suricata rapprochée du paquet correspondant (adresses, horodatage) pour écarter les faux positifs.</li>
-            <li>Diagnostic d'une absence d'alertes&nbsp;: le trafic de test sortait par l'interface NAT, hors du segment surveillé. Tests recentrés sur le réseau interne.</li>
-          </ul>
-          <p class="stack">Suricata, Wireshark, tshark, tcpdump, Nmap, Ubuntu Server, Kali Linux, VirtualBox</p>
-        </div>
-      </article>
+    <!-- ============ FORMATION ============ -->
+    <section id="formation" class="block">
+      <h2>Formation d'ingénieur</h2>
+      <ol class="edu">
+        <li>
+          <div class="xp-when">2025–2028</div>
+          <div>
+            <h3>Diplôme d'ingénieur, Sciences du Numérique</h3>
+            <p>ENSEEIHT (Toulouse INP), parcours Architecture, Systèmes et Réseaux en 2<sup>e</sup> année</p>
+          </div>
+        </li>
+        <li>
+          <div class="xp-when">2023–2025</div>
+          <div>
+            <h3>Classes préparatoires aux grandes écoles</h3>
+            <p>CPGE Reda Slaoui, Agadir</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <!-- ============ PROJETS ============ -->
-    <section id="projets" class="block">
+    <section id="projets" class="block sub">
       <h2>Projets</h2>
 
       <article class="project">
@@ -169,7 +172,7 @@ Taux de défaut     : 0.36</code></pre>
     </section>
 
     <!-- ============ COMPÉTENCES ============ -->
-    <section id="competences" class="block">
+    <section id="competences" class="block sub">
       <h2>Compétences</h2>
       <div class="skills">
         <div>
@@ -190,30 +193,110 @@ Taux de défaut     : 0.36</code></pre>
         </div>
         <div>
           <h3>Langues</h3>
-          <p>Arabe (langue maternelle), français et anglais (courant), espagnol (notions)</p>
+          <p>Arabe (langue maternelle), français et anglais (B2), espagnol (notions)</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ FORMATION ============ -->
-    <section id="formation" class="block">
-      <h2>Formation</h2>
-      <ol class="edu">
-        <li>
-          <div class="xp-when">2025–2028</div>
-          <div>
-            <h3>Diplôme d'ingénieur, Sciences du Numérique</h3>
-            <p>ENSEEIHT (Toulouse INP), parcours Architecture, Systèmes et Réseaux en 2<sup>e</sup> année</p>
-          </div>
-        </li>
-        <li>
-          <div class="xp-when">2023–2025</div>
-          <div>
-            <h3>Classes préparatoires aux grandes écoles</h3>
-            <p>CPGE Reda Slaoui, Agadir</p>
-          </div>
-        </li>
+    <!-- ============ MOBILITÉ ============ -->
+    <section id="mobilite" class="block">
+      <h2>Parcours international</h2>
+      <div class="two">
+        <div>
+          <h3>Au Maroc</h3>
+          <p>Classes préparatoires à Agadir, puis un stage de six semaines en sécurité réseau à la SRM Souss-Massa.</p>
+        </div>
+        <div>
+          <h3>En France</h3>
+          <p>Études d'ingénieur à l'ENSEEIHT, à Toulouse, depuis 2025.</p>
+        </div>
+      </div>
+      <p class="stack langs">Arabe (langue maternelle), français B2, anglais B2, espagnol (notions)</p>
+    </section>
+
+    <!-- ============ ENGAGEMENT ============ -->
+    <section id="engagement" class="block">
+      <h2>Engagement citoyen</h2>
+      <article class="xp">
+        <div class="xp-when">Novembre 2026<br><span>4 et 5 novembre</span></div>
+        <div class="xp-body">
+          <h3>Bénévole à la collecte alimentaire</h3>
+          <p class="where">Banque Alimentaire de Toulouse</p>
+          <p>Participation à la collecte de denrées alimentaires.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ ACTIVITÉS ============ -->
+    <section id="activites" class="block">
+      <h2>Sport et autres activités</h2>
+      <div class="two">
+        <div>
+          <h3>Course à pied et musculation</h3>
+          <p>J'aime courir et je pratique la musculation en salle.</p>
+        </div>
+        <div>
+          <h3>Hack The Box</h3>
+          <p>Je m'entraîne régulièrement sur des machines vulnérables. J'y apprends à raisonner comme un attaquant, et à continuer quand une première piste échoue.</p>
+        </div>
+        <div>
+          <h3>Mon labo à la maison</h3>
+          <p>Je poursuis le travail de mon stage avec un labo personnel&nbsp;: Suricata sur Ubuntu Server, dans une machine virtuelle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPÉRIENCE ============ -->
+    <section id="carriere" class="block">
+      <h2>Carrière</h2>
+      <article class="xp">
+        <div class="xp-when">Juin–juillet 2026<br><span>6 semaines</span></div>
+        <div class="xp-body">
+          <h3>Stagiaire en cybersécurité, sécurité réseau</h3>
+          <p class="where">SRM Souss-Massa, Agadir (Maroc)</p>
+          <p>Mise en place d'une chaîne de détection d'intrusion dans un laboratoire virtualisé, puis validation de chaque alerte au niveau paquet.</p>
+          <ul>
+            <li>Déploiement de <strong>Suricata</strong> en mode IDS sur Ubuntu Server, avec plus de 52&nbsp;000 règles Emerging Threats chargées via suricata-update et journalisation en fast.log et eve.json.</li>
+            <li>Écriture de règles de détection personnalisées (ICMP, TCP SYN) pour obtenir des alertes fiables sur des pings et des scans Nmap.</li>
+            <li>Capture et analyse du trafic avec <strong>tshark et Wireshark</strong>, filtres d'affichage pour isoler les paquets de scan.</li>
+            <li>Corrélation de bout en bout&nbsp;: chaque alerte Suricata rapprochée du paquet correspondant (adresses, horodatage) pour écarter les faux positifs.</li>
+            <li>Diagnostic d'une absence d'alertes&nbsp;: le trafic de test sortait par l'interface NAT, hors du segment surveillé. Tests recentrés sur le réseau interne.</li>
+          </ul>
+          <p class="stack">Suricata, Wireshark, tshark, tcpdump, Nmap, Ubuntu Server, Kali Linux, VirtualBox</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ PPP CAREER PROJECT ============ -->
+    <section id="ppp" class="block sub">
+      <h2>PPP Career Project</h2>
+      <p class="need">En tant que futur ingénieur en cybersécurité, j'ai besoin de comprendre un réseau paquet par paquet, car on ne protège pas ce qu'on ne voit pas.</p>
+
+      <h3>Trois trajectoires à cinq ans</h3>
+      <div class="table-wrap">
+      <table class="paths">
+        <thead><tr><td></td><th scope="col" class="pick">A. Sécurité des réseaux <span>Ma priorité</span></th><th scope="col">B. Sécurité des objets connectés</th><th scope="col">C. Ingénierie réseaux</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Métier visé</th><td class="pick">Analyste SOC, puis architecte cybersécurité</td><td>Ingénieur sécurité produit pour l'IoT</td><td>Ingénieur réseaux et infrastructures</td></tr>
+          <tr><th scope="row">Déjà acquis</th><td class="pick">Stage IDS, Suricata, Wireshark, Hack The Box</td><td>Programmation C, protocoles IP, Linux</td><td>Réseau avec FAI, DNS et DMZ, routeur IPv4 en Ada</td></tr>
+          <tr><th scope="row">À acquérir</th><td class="pick">SIEM, pare-feux, réponse à incident</td><td>Systèmes embarqués, protocoles radio</td><td>Réseaux d'opérateurs, automatisation</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Mon plan jusqu'au diplôme</h3>
+      <ol class="edu plan">
+        <li><div class="xp-when">Janvier–mai 2027</div><p>Ajouter un SIEM et un pare-feu à mon labo, candidater aux stages.</p></li>
+        <li><div class="xp-when">Été 2027</div><p>Stage de 2<sup>e</sup> année de trois mois en sécurité ou en réseaux.</p></li>
+        <li><div class="xp-when">2027–2028</div><p>Objectif&nbsp;: TLS-SEC, la spécialité sécurité commune à l'ENSEEIHT, l'INSA Toulouse et l'ENAC, si possible en alternance.</p></li>
+        <li><div class="xp-when">2028</div><p>Premier poste d'analyste SOC ou d'ingénieur sécurité réseau.</p></li>
       </ol>
+
+      <h3>Documents</h3>
+      <ul class="contact-list">
+        <li><a href="CV_Aymane_Jaloul.pdf" download>CV en PDF</a></li>
+        <li><a href="https://github.com/Aymanejal/suricata-ids-lab">Rapport de stage</a></li>
+      </ul>
     </section>
 
     <!-- ============ CONTACT ============ -->
